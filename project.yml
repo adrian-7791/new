@@ -1,0 +1,29 @@
+name: MyBMWMonitor
+options: {deploymentTarget: {iOS: "18.0"}}
+settings: {base: {SWIFT_VERSION: "5.9"}}
+targets:
+  MyBMWMonitor:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: MyBMW Monitor
+        UILaunchScreen: {}
+        NSBluetoothAlwaysUsageDescription: Conectare la adaptorul vLinker
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
+        UIBackgroundModes: [bluetooth-central]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: com.example.mybmwmonitor, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon}}
+    dependencies: [{target: MonitorWidget}]
+  MonitorWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: MyBMW
+        NSExtension: {NSExtensionPointIdentifier: com.apple.widgetkit-extension}
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: com.example.mybmwmonitor.widget, SKIP_INSTALL: YES}}
